@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ほうこく ― 真教寺宝国幼稚園・ほうこく保育園・マーヤのお家・寺子屋 紬・眞教寺。姫路市飾磨区今在家の、ひとつの願いから生まれた場所。">
+<meta property="og:title" content="ほうこく">
+<meta property="og:description" content="幼稚園・保育園・マーヤのお家・紬・お寺。ひとつの願いから生まれた場所。">
+<meta property="og:url" content="https://houkoku-jp.github.io/">
+<meta property="og:image" content="https://houkoku-jp.github.io/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#151311">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ほうこく</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="ほうこく">
+<style>
+  :root{
+    --bg:#151311; --bg2:#1f1c19; --card:#262220; --ink:#f2ece4; --sub:#a89e92; --line:#3a3430;
+    --accent:#e0a174;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--bg)}
+  body{font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+       background:var(--bg);color:var(--ink);font-size:18px;line-height:1.8;-webkit-font-smoothing:antialiased;
+       padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+  a{color:inherit}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  .draft{background:#000;color:#bfb3a5;font-size:12px;text-align:center;padding:calc(6px + env(safe-area-inset-top)) 12px 6px}
+
+  /* ページ切り替え */
+  .page{display:none;animation:fade .25s ease}
+  .page.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ホーム */
+  .hero{padding:52px 0 36px;text-align:center}
+  .label{font-size:13px;letter-spacing:.25em;color:var(--sub)}
+  .brand{font-size:34px;letter-spacing:.3em;font-weight:700;color:#FFE7B0;margin:4px 0 6px;padding-left:.3em}
+  .heroicon svg{width:76px;height:76px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+  .lead.small{font-size:13px;margin-top:10px}
+  h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(28px,7.5vw,40px);font-weight:600;line-height:1.55;margin:14px 0 18px}
+  .lead{color:var(--sub);font-size:16px}
+  h2{font-size:14px;letter-spacing:.18em;color:var(--sub);font-weight:600;margin:10px 2px 14px}
+  .places{display:grid;gap:14px;margin-bottom:44px}
+  @media(min-width:640px){.places{grid-template-columns:1fr 1fr}}
+  .place{display:flex;align-items:stretch;background:var(--card);border-radius:18px;overflow:hidden;text-decoration:none;
+         box-shadow:0 2px 10px rgba(0,0,0,.3);transition:transform .15s}
+  .place:active{transform:scale(.98)}
+  .thumb{flex:none;width:96px;background:linear-gradient(160deg,var(--c),#00000066);display:flex;align-items:center;justify-content:center;
+         font-family:"Hiragino Mincho ProN",serif;font-size:30px;color:#fff;opacity:.95}
+  .pbody{padding:16px 16px 14px}
+  .kind{font-size:12px;color:var(--c2,var(--accent));font-weight:700;letter-spacing:.1em}
+  .name{font-size:20px;font-weight:700;margin:1px 0 4px;line-height:1.4}
+  .desc{font-size:14px;color:var(--sub);line-height:1.6}
+  .story{background:var(--card);border-radius:18px;padding:22px;margin-bottom:24px;color:var(--sub);font-size:16px}
+  .story p+p{margin-top:10px}
+
+  /* 施設ページ */
+  .cover{height:250px;background:linear-gradient(165deg,var(--c),#151311 92%);display:flex;align-items:flex-end}
+  .cover .wrap{width:100%;padding-bottom:18px}
+  .cover .kind{color:#fff;opacity:.85}
+  .cover .big{font-size:clamp(26px,7vw,34px);font-weight:700;line-height:1.35}
+  .section{background:var(--card);border-radius:18px;padding:18px 20px;margin-top:16px}
+  .section h3{font-size:13px;color:var(--sub);letter-spacing:.15em;font-weight:600;margin-bottom:6px}
+  .section p{font-size:16px}
+  .ph{color:var(--sub)}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:15px;font-weight:600;
+       border-radius:99px;padding:9px 18px;background:var(--ink);color:var(--bg)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .btn.off{background:transparent;color:var(--sub);border:1.5px dashed var(--line);pointer-events:none}
+
+  /* 下のタブ（マリオット風） */
+  nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));
+      width:calc(100% - 20px);max-width:620px;background:rgba(40,35,31,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      border:1px solid #4a423b;border-radius:34px;display:flex;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+  nav a{flex:1;text-decoration:none;color:#d8cfc4;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:1px;
+        padding:7px 0 5px;border-radius:26px;letter-spacing:.02em;white-space:nowrap}
+  nav a .i{font-size:20px;line-height:1.2}
+  nav a.on{background:#4a2a1c;color:#fff;font-weight:700}
+  .share{text-align:center;margin:34px 0 8px;padding:22px 16px;background:#262220;border-radius:18px}
+  .share h2{margin:0 0 4px}
+  .share img{width:220px;height:220px;border-radius:12px;margin:12px auto 10px;display:block}
+  .share .btn{margin-top:6px}
+  footer{text-align:center;color:#6f665c;font-size:12px;padding:20px 0}
+
+  .thumb svg{width:62px;height:62px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18))}
+  .name{color:#fff8ef}
+  .kind{color:#ffc29a}
+  .desc{color:#cfc4b8}
+  nav a{color:#efe6dc;font-size:11px}
+  nav a .i svg{width:27px;height:27px;display:block}
+  nav a.on{background:linear-gradient(150deg,#6b3a26,#4a2a1c);box-shadow:inset 0 0 0 1px #8a5238}
+  .cicon svg{width:58px;height:58px;margin-bottom:6px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.3))}
+  .note2{font-size:14px;color:#cfc4b8;margin-top:6px}
+</style>
+</head>
+<body>
+
+<!-- ホーム -->
+<main class="page on" id="home">
+  <div class="wrap">
+    <div class="hero">
+      <div class="heroicon"><svg viewBox="0 0 48 48"><ellipse cx="29" cy="28" rx="13" ry="10" fill="#EAF4FF"/><rect x="20" y="33" width="5.5" height="10" rx="2.6" fill="#EAF4FF"/><rect x="32" y="33" width="5.5" height="10" rx="2.6" fill="#EAF4FF"/><circle cx="16" cy="23" r="9" fill="#EAF4FF"/><path d="M9 26q-4.5 8 1.5 12.5" stroke="#EAF4FF" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="22.5" rx="5" ry="6.8" fill="#B9DBFF"/><circle cx="13" cy="21" r="1.4" fill="#3a4a66"/><path d="M41.5 25q3.5 1 2.5 5" stroke="#EAF4FF" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="31" cy="16.5" r="3" fill="#FF9EC4"/><circle cx="27.6" cy="17.8" r="2.3" fill="#FFC1D9"/><circle cx="34.4" cy="17.8" r="2.3" fill="#FFC1D9"/><circle cx="31" cy="17" r="1.2" fill="#FFE27A"/></svg></div>
+      <div class="brand">ほうこく</div>
+      <div class="label">功徳の宝海みちみちて</div>
+      <h1>一人ひとりの「今」に、<br>場をひらく。</h1>
+      <p class="lead">子どもの育ちの場と、地域の居場所と、お寺。<br>ひとつの願いから生まれた場所を、ここにまとめました。</p>
+      <p class="lead small">「宝海」と「宝国」。功徳の宝の国が、ここから満ちていきますように。</p>
+    </div>
+
+    <h2>わたしたちの場</h2>
+    <div class="places">
+      <a class="place" href="#youchien" style="--c:#c0703f"><div class="thumb" style="background:linear-gradient(150deg,#FFB385,#E8774E)"><svg viewBox="0 0 48 48"><path d="M13 45q11-15 22 0z" fill="#FF8A5B"/><circle cx="24" cy="22" r="11" fill="#FFE3C8"/><path d="M12.5 19.5a11.5 11.5 0 0 1 23 0z" fill="#FFD43B"/><rect x="9.5" y="18" width="29" height="3.4" rx="1.7" fill="#FFB300"/><circle cx="20" cy="24.5" r="1.5" fill="#4a2a1c"/><circle cx="28" cy="24.5" r="1.5" fill="#4a2a1c"/><circle cx="16.8" cy="27.6" r="2" fill="#FF9AA2" opacity=".75"/><circle cx="31.2" cy="27.6" r="2" fill="#FF9AA2" opacity=".75"/><path d="M21 28.5q3 2.6 6 0" stroke="#4a2a1c" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div><div class="pbody"><div class="kind">幼稚園</div><div class="name">真教寺宝国幼稚園</div><div class="desc">大事なものを、つないでいく。</div></div></a>
+      <a class="place" href="#hoikuen" style="--c:#c99a3a"><div class="thumb" style="background:linear-gradient(150deg,#FFE08A,#F0B43C)"><svg viewBox="0 0 48 48"><path d="M15 45q9-10 18 0z" fill="#9AD0F5"/><circle cx="24" cy="24" r="13" fill="#FFE3C8"/><path d="M23 11.5q5.5-4.5 6 1.2q-2.5-2-4 .8" stroke="#7a5236" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M17.5 24q2-2 4 0M26.5 24q2-2 4 0" stroke="#4a2a1c" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="16.5" cy="29" r="2.3" fill="#FF9AA2" opacity=".75"/><circle cx="31.5" cy="29" r="2.3" fill="#FF9AA2" opacity=".75"/><circle cx="24" cy="30.5" r="1.8" fill="#E8836B"/><path d="M38 9l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="#FFE27A"/></svg></div><div class="pbody"><div class="kind">保育園</div><div class="name">ほうこく保育園</div><div class="desc">一人ひとりの『今』がかがやく保育</div></div></a>
+      <a class="place" href="#maaya" style="--c:#5f9a6e"><div class="thumb" style="background:linear-gradient(150deg,#9EE3B5,#4FA877)"><svg viewBox="0 0 48 48"><circle cx="24" cy="21" r="18" fill="#FFF1B8" opacity=".45"/><path d="M14.5 21q-2.5 13 3.5 17h12q6-4 3.5-17z" fill="#5a3a2e"/><path d="M8 47q0-14 16-14t16 14z" fill="#F7A8BC"/><path d="M20 33.5l4 4 4-4" stroke="#FFD1DC" stroke-width="1.6" fill="none"/><circle cx="24" cy="21" r="9.5" fill="#FFE3C8"/><path d="M14.5 20q.8-10.5 9.5-10.5t9.5 10.5q-4.2-5.3-9.5-5.8q-5.3.5-9.5 5.8z" fill="#5a3a2e"/><circle cx="24" cy="9" r="3.8" fill="#5a3a2e"/><circle cx="30.5" cy="11.2" r="2.2" fill="#FF8FB1"/><circle cx="33.2" cy="12.8" r="1.8" fill="#FFB8CF"/><circle cx="30.8" cy="11.4" r=".9" fill="#FFE27A"/><path d="M19.3 21.6q1.5 1.6 3 0M25.7 21.6q1.5 1.6 3 0" stroke="#4a2a1c" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="18.6" cy="24.6" r="1.8" fill="#FF9AA2" opacity=".7"/><circle cx="29.4" cy="24.6" r="1.8" fill="#FF9AA2" opacity=".7"/><path d="M22.4 26q1.6 1.3 3.2 0" stroke="#C0504D" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="25" cy="41.5" rx="8" ry="4.6" fill="#FFF6E8"/><circle cx="20.6" cy="40" r="3.1" fill="#FFE3C8"/><path d="M19.6 40.2q.7.6 1.4 0" stroke="#4a2a1c" stroke-width=".9" fill="none" stroke-linecap="round"/></svg></div><div class="pbody"><div class="kind">地域の居場所</div><div class="name">マーヤのお家</div><div class="desc">0〜2歳の未就園児と親子が、気軽に集い・語り合い・学び合える場</div></div></a>
+      <a class="place" href="#tsumugi" style="--c:#5a7fb5"><div class="thumb" style="background:linear-gradient(150deg,#A9C8FF,#5F86D6)"><svg viewBox="0 0 48 48"><rect x="12" y="7" width="20" height="4.5" rx="2.2" fill="#D9A06B"/><rect x="12" y="35.5" width="20" height="4.5" rx="2.2" fill="#D9A06B"/><rect x="14.5" y="11.5" width="15" height="24" fill="#8FB8FF"/><path d="M14.5 15h15M14.5 19h15M14.5 23h15M14.5 27h15M14.5 31h15" stroke="#C9DCFF" stroke-width="1.3"/><path d="M18 11.5v24M22 11.5v24M26 11.5v24" stroke="#6E98E6" stroke-width="1" opacity=".7"/><path d="M29.5 21q8-2 9 6t-3 9" stroke="#FF8FA3" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M35.5 36.5c-2.5-2.2-4.5-3.6-4.5-5.4a2.2 2.2 0 0 1 4.5-.6a2.2 2.2 0 0 1 4.5.6c0 1.8-2 3.2-4.5 5.4z" fill="#FF8FA3"/></svg></div><div class="pbody"><div class="kind">学びの場</div><div class="name">寺子屋 紬</div><div class="desc">人と人との縁を紡ぐ場（準備中）</div></div></a>
+      <a class="place" href="#tera" style="--c:#8b5a3c"><div class="thumb" style="background:linear-gradient(150deg,#D9A27E,#8B5A3C)"><svg viewBox="0 0 48 48"><g stroke="#FFD166" stroke-width="2.4" fill="none"><circle cx="24" cy="24" r="13"/><path d="M11 24h26M24 11v26M14.8 14.8l18.4 18.4M14.8 33.2l18.4-18.4"/></g><circle cx="24" cy="24" r="3.6" fill="#FFD166"/><g fill="#FFD166"><circle cx="41" cy="24" r="2.3"/><circle cx="36" cy="36" r="2.3"/><circle cx="24" cy="41" r="2.3"/><circle cx="12" cy="36" r="2.3"/><circle cx="7" cy="24" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="24" cy="7" r="2.3"/><circle cx="36" cy="12" r="2.3"/></g></svg></div><div class="pbody"><div class="kind">お寺</div><div class="name">眞教寺</div><div class="desc">すべての場の根っこにある願い</div></div></a>
+    </div>
+
+    <h2>ひとつの傘である理由</h2>
+    <div class="story">
+      <p>幸せに「なる」のではなく、すでにあるものに「気づく」。その気づきに出あえる場を、子どもにも、親にも、地域にもひらいていきます。</p>
+    </div>
+    <div class="share">
+      <h2>このページを紹介する</h2>
+      <p class="ph" style="font-size:13px">カメラで読みとると、このページが開きます</p>
+      <img src="qr.png" alt="ほうこく QRコード">
+      <div class="btns" style="justify-content:center"><a class="btn" href="#" id="sharebtn">LINEなどで送る</a></div>
+    </div>
+    <footer>© ほうこく</footer>
+  </div>
+</main>
+
+<!-- 幼稚園 -->
+<main class="page" id="youchien">
+  <div class="cover" style="--c:#c0703f"><div class="wrap"><div class="cicon"><svg viewBox="0 0 48 48"><path d="M13 45q11-15 22 0z" fill="#FF8A5B"/><circle cx="24" cy="22" r="11" fill="#FFE3C8"/><path d="M12.5 19.5a11.5 11.5 0 0 1 23 0z" fill="#FFD43B"/><rect x="9.5" y="18" width="29" height="3.4" rx="1.7" fill="#FFB300"/><circle cx="20" cy="24.5" r="1.5" fill="#4a2a1c"/><circle cx="28" cy="24.5" r="1.5" fill="#4a2a1c"/><circle cx="16.8" cy="27.6" r="2" fill="#FF9AA2" opacity=".75"/><circle cx="31.2" cy="27.6" r="2" fill="#FF9AA2" opacity=".75"/><path d="M21 28.5q3 2.6 6 0" stroke="#4a2a1c" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div><div class="kind">幼稚園</div><div class="big">真教寺宝国幼稚園</div></div></div>
+  <div class="wrap">
+    <div class="section"><h3>わたしたちの保育</h3><p>大事なものを、つないでいく。</p><p style="margin-top:6px">姫路市にある幼稚園型認定こども園です。</p>
+      <div class="btns"><a class="btn ghost" href="https://houkoku.la.coocan.jp/" target="_blank" rel="noopener">園のホームページへ</a></div></div>
+    <div class="section"><h3>所在地</h3><p>〒672-8090 兵庫県姫路市飾磨区今在家北1丁目1</p>
+      <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E5%85%B5%E5%BA%AB%E7%9C%8C%E5%A7%AB%E8%B7%AF%E5%B8%82%E9%A3%BE%E7%A3%A8%E5%8C%BA%E4%BB%8A%E5%9C%A8%E5%AE%B6%E5%8C%971-1" target="_blank" rel="noopener">📍 地図で開く</a>
+      <a class="btn ghost" href="https://www.instagram.com/houkokuyoutien/" target="_blank" rel="noopener">Instagram</a></div></div>
+  </div>
+</main>
+
+<!-- 保育園 -->
+<main class="page" id="hoikuen">
+  <div class="cover" style="--c:#c99a3a"><div class="wrap"><div class="cicon"><svg viewBox="0 0 48 48"><path d="M15 45q9-10 18 0z" fill="#9AD0F5"/><circle cx="24" cy="24" r="13" fill="#FFE3C8"/><path d="M23 11.5q5.5-4.5 6 1.2q-2.5-2-4 .8" stroke="#7a5236" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M17.5 24q2-2 4 0M26.5 24q2-2 4 0" stroke="#4a2a1c" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="16.5" cy="29" r="2.3" fill="#FF9AA2" opacity=".75"/><circle cx="31.5" cy="29" r="2.3" fill="#FF9AA2" opacity=".75"/><circle cx="24" cy="30.5" r="1.8" fill="#E8836B"/><path d="M38 9l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="#FFE27A"/></svg></div><div class="kind">保育園</div><div class="big">ほうこく保育園</div></div></div>
+  <div class="wrap">
+    <div class="section"><h3>わたしたちの保育</h3><p>一人ひとりの『今』がかがやく保育</p>
+      <div class="btns"><a class="btn ghost" href="https://houkoku-hoikuen.jp/" target="_blank" rel="noopener">園のホームページへ</a></div></div>
+    <div class="section"><h3>所在地</h3><p>〒672-8079 兵庫県姫路市飾磨区今在家941</p>
+      <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E5%85%B5%E5%BA%AB%E7%9C%8C%E5%A7%AB%E8%B7%AF%E5%B8%82%E9%A3%BE%E7%A3%A8%E5%8C%BA%E4%BB%8A%E5%9C%A8%E5%AE%B6941" target="_blank" rel="noopener">📍 地図で開く</a></div></div>
+  </div>
+</main>
+
+<!-- マーヤのお家 -->
+<main class="page" id="maaya">
+  <div class="cover" style="--c:#5f9a6e"><div class="wrap"><div class="cicon"><svg viewBox="0 0 48 48"><circle cx="24" cy="21" r="18" fill="#FFF1B8" opacity=".45"/><path d="M14.5 21q-2.5 13 3.5 17h12q6-4 3.5-17z" fill="#5a3a2e"/><path d="M8 47q0-14 16-14t16 14z" fill="#F7A8BC"/><path d="M20 33.5l4 4 4-4" stroke="#FFD1DC" stroke-width="1.6" fill="none"/><circle cx="24" cy="21" r="9.5" fill="#FFE3C8"/><path d="M14.5 20q.8-10.5 9.5-10.5t9.5 10.5q-4.2-5.3-9.5-5.8q-5.3.5-9.5 5.8z" fill="#5a3a2e"/><circle cx="24" cy="9" r="3.8" fill="#5a3a2e"/><circle cx="30.5" cy="11.2" r="2.2" fill="#FF8FB1"/><circle cx="33.2" cy="12.8" r="1.8" fill="#FFB8CF"/><circle cx="30.8" cy="11.4" r=".9" fill="#FFE27A"/><path d="M19.3 21.6q1.5 1.6 3 0M25.7 21.6q1.5 1.6 3 0" stroke="#4a2a1c" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="18.6" cy="24.6" r="1.8" fill="#FF9AA2" opacity=".7"/><circle cx="29.4" cy="24.6" r="1.8" fill="#FF9AA2" opacity=".7"/><path d="M22.4 26q1.6 1.3 3.2 0" stroke="#C0504D" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="25" cy="41.5" rx="8" ry="4.6" fill="#FFF6E8"/><circle cx="20.6" cy="40" r="3.1" fill="#FFE3C8"/><path d="M19.6 40.2q.7.6 1.4 0" stroke="#4a2a1c" stroke-width=".9" fill="none" stroke-linecap="round"/></svg></div><div class="kind">地域の居場所</div><div class="big">マーヤのお家</div></div></div>
+  <div class="wrap">
+    <div class="section"><h3>どんな場所？</h3><p>0〜2歳児までの乳幼児を中心とした未就園児を対象に、親子で気軽に集い交流し、語り合い、学び合える場。</p>
+      <p class="ph" style="margin-top:6px">2027年2月、カフェも始まります。</p>
+      <div class="btns"><a class="btn" href="https://www.instagram.com/maayanoouchi/" target="_blank" rel="noopener">Instagramを見る</a></div></div>
+    <div class="section"><h3>所在地</h3><p>兵庫県姫路市飾磨区今在家4丁目7</p>
+      <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E5%85%B5%E5%BA%AB%E7%9C%8C%E5%A7%AB%E8%B7%AF%E5%B8%82%E9%A3%BE%E7%A3%A8%E5%8C%BA%E4%BB%8A%E5%9C%A8%E5%AE%B64%E4%B8%81%E7%9B%AE7" target="_blank" rel="noopener">📍 地図で開く</a></div></div>
+  </div>
+</main>
+
+<!-- 紬 -->
+<main class="page" id="tsumugi">
+  <div class="cover" style="--c:#5a7fb5"><div class="wrap"><div class="cicon"><svg viewBox="0 0 48 48"><rect x="12" y="7" width="20" height="4.5" rx="2.2" fill="#D9A06B"/><rect x="12" y="35.5" width="20" height="4.5" rx="2.2" fill="#D9A06B"/><rect x="14.5" y="11.5" width="15" height="24" fill="#8FB8FF"/><path d="M14.5 15h15M14.5 19h15M14.5 23h15M14.5 27h15M14.5 31h15" stroke="#C9DCFF" stroke-width="1.3"/><path d="M18 11.5v24M22 11.5v24M26 11.5v24" stroke="#6E98E6" stroke-width="1" opacity=".7"/><path d="M29.5 21q8-2 9 6t-3 9" stroke="#FF8FA3" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M35.5 36.5c-2.5-2.2-4.5-3.6-4.5-5.4a2.2 2.2 0 0 1 4.5-.6a2.2 2.2 0 0 1 4.5.6c0 1.8-2 3.2-4.5 5.4z" fill="#FF8FA3"/></svg></div><div class="kind">学びの場</div><div class="big">寺子屋 紬</div></div></div>
+  <div class="wrap">
+    <div class="section"><h3>どんな場所？</h3><p>人と人との縁を紡ぐ場。伝統の織物「紬」のように、一本一本の糸が重なりあって、ひとつの布になっていくことを願って。</p><p class="ph" style="margin-top:6px">古民家で準備中です。</p></div>
+    <div class="section"><h3>所在地</h3><p>姫路市飾磨区今在家</p><p class="note2">中央公園（今在家第二公園）の西側の細い道から入って2軒目、公園のすぐ南、L字型の建物です。</p>
+      <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=34.801730%2C134.652585" target="_blank" rel="noopener">📍 地図で開く</a></div></div>
+  </div>
+</main>
+
+<!-- お寺 -->
+<main class="page" id="tera">
+  <div class="cover" style="--c:#8b5a3c"><div class="wrap"><div class="cicon"><svg viewBox="0 0 48 48"><g stroke="#FFD166" stroke-width="2.4" fill="none"><circle cx="24" cy="24" r="13"/><path d="M11 24h26M24 11v26M14.8 14.8l18.4 18.4M14.8 33.2l18.4-18.4"/></g><circle cx="24" cy="24" r="3.6" fill="#FFD166"/><g fill="#FFD166"><circle cx="41" cy="24" r="2.3"/><circle cx="36" cy="36" r="2.3"/><circle cx="24" cy="41" r="2.3"/><circle cx="12" cy="36" r="2.3"/><circle cx="7" cy="24" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="24" cy="7" r="2.3"/><circle cx="36" cy="12" r="2.3"/></g></svg></div><div class="kind">お寺</div><div class="big">眞教寺</div></div></div>
+  <div class="wrap">
+    <div class="section"><h3>根っこにある願い</h3><p>幼稚園も、保育園も、マーヤのお家も、紬も。すべての場の根っこにある願いが、ここにあります。</p></div>
+    <div class="section"><h3>所在地</h3><p>兵庫県姫路市飾磨区今在家894</p>
+      <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E5%85%B5%E5%BA%AB%E7%9C%8C%E5%A7%AB%E8%B7%AF%E5%B8%82%E9%A3%BE%E7%A3%A8%E5%8C%BA%E4%BB%8A%E5%9C%A8%E5%AE%B6894" target="_blank" rel="noopener">📍 地図で開く</a></div></div>
+  </div>
+</main>
+
+<nav id="tabs">
+  <a href="#home" data-p="home"><span class="i"><svg viewBox="0 0 48 48"><ellipse cx="29" cy="28" rx="13" ry="10" fill="#EAF4FF"/><rect x="20" y="33" width="5.5" height="10" rx="2.6" fill="#EAF4FF"/><rect x="32" y="33" width="5.5" height="10" rx="2.6" fill="#EAF4FF"/><circle cx="16" cy="23" r="9" fill="#EAF4FF"/><path d="M9 26q-4.5 8 1.5 12.5" stroke="#EAF4FF" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="22.5" rx="5" ry="6.8" fill="#B9DBFF"/><circle cx="13" cy="21" r="1.4" fill="#3a4a66"/><path d="M41.5 25q3.5 1 2.5 5" stroke="#EAF4FF" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="31" cy="16.5" r="3" fill="#FF9EC4"/><circle cx="27.6" cy="17.8" r="2.3" fill="#FFC1D9"/><circle cx="34.4" cy="17.8" r="2.3" fill="#FFC1D9"/><circle cx="31" cy="17" r="1.2" fill="#FFE27A"/></svg></span>ホーム</a>
+  <a href="#youchien" data-p="youchien"><span class="i"><svg viewBox="0 0 48 48"><path d="M13 45q11-15 22 0z" fill="#FF8A5B"/><circle cx="24" cy="22" r="11" fill="#FFE3C8"/><path d="M12.5 19.5a11.5 11.5 0 0 1 23 0z" fill="#FFD43B"/><rect x="9.5" y="18" width="29" height="3.4" rx="1.7" fill="#FFB300"/><circle cx="20" cy="24.5" r="1.5" fill="#4a2a1c"/><circle cx="28" cy="24.5" r="1.5" fill="#4a2a1c"/><circle cx="16.8" cy="27.6" r="2" fill="#FF9AA2" opacity=".75"/><circle cx="31.2" cy="27.6" r="2" fill="#FF9AA2" opacity=".75"/><path d="M21 28.5q3 2.6 6 0" stroke="#4a2a1c" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span>幼稚園</a>
+  <a href="#hoikuen" data-p="hoikuen"><span class="i"><svg viewBox="0 0 48 48"><path d="M15 45q9-10 18 0z" fill="#9AD0F5"/><circle cx="24" cy="24" r="13" fill="#FFE3C8"/><path d="M23 11.5q5.5-4.5 6 1.2q-2.5-2-4 .8" stroke="#7a5236" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M17.5 24q2-2 4 0M26.5 24q2-2 4 0" stroke="#4a2a1c" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="16.5" cy="29" r="2.3" fill="#FF9AA2" opacity=".75"/><circle cx="31.5" cy="29" r="2.3" fill="#FF9AA2" opacity=".75"/><circle cx="24" cy="30.5" r="1.8" fill="#E8836B"/><path d="M38 9l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="#FFE27A"/></svg></span>保育園</a>
+  <a href="#maaya" data-p="maaya"><span class="i"><svg viewBox="0 0 48 48"><circle cx="24" cy="21" r="18" fill="#FFF1B8" opacity=".45"/><path d="M14.5 21q-2.5 13 3.5 17h12q6-4 3.5-17z" fill="#5a3a2e"/><path d="M8 47q0-14 16-14t16 14z" fill="#F7A8BC"/><path d="M20 33.5l4 4 4-4" stroke="#FFD1DC" stroke-width="1.6" fill="none"/><circle cx="24" cy="21" r="9.5" fill="#FFE3C8"/><path d="M14.5 20q.8-10.5 9.5-10.5t9.5 10.5q-4.2-5.3-9.5-5.8q-5.3.5-9.5 5.8z" fill="#5a3a2e"/><circle cx="24" cy="9" r="3.8" fill="#5a3a2e"/><circle cx="30.5" cy="11.2" r="2.2" fill="#FF8FB1"/><circle cx="33.2" cy="12.8" r="1.8" fill="#FFB8CF"/><circle cx="30.8" cy="11.4" r=".9" fill="#FFE27A"/><path d="M19.3 21.6q1.5 1.6 3 0M25.7 21.6q1.5 1.6 3 0" stroke="#4a2a1c" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="18.6" cy="24.6" r="1.8" fill="#FF9AA2" opacity=".7"/><circle cx="29.4" cy="24.6" r="1.8" fill="#FF9AA2" opacity=".7"/><path d="M22.4 26q1.6 1.3 3.2 0" stroke="#C0504D" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="25" cy="41.5" rx="8" ry="4.6" fill="#FFF6E8"/><circle cx="20.6" cy="40" r="3.1" fill="#FFE3C8"/><path d="M19.6 40.2q.7.6 1.4 0" stroke="#4a2a1c" stroke-width=".9" fill="none" stroke-linecap="round"/></svg></span>マーヤ</a>
+  <a href="#tsumugi" data-p="tsumugi"><span class="i"><svg viewBox="0 0 48 48"><rect x="12" y="7" width="20" height="4.5" rx="2.2" fill="#D9A06B"/><rect x="12" y="35.5" width="20" height="4.5" rx="2.2" fill="#D9A06B"/><rect x="14.5" y="11.5" width="15" height="24" fill="#8FB8FF"/><path d="M14.5 15h15M14.5 19h15M14.5 23h15M14.5 27h15M14.5 31h15" stroke="#C9DCFF" stroke-width="1.3"/><path d="M18 11.5v24M22 11.5v24M26 11.5v24" stroke="#6E98E6" stroke-width="1" opacity=".7"/><path d="M29.5 21q8-2 9 6t-3 9" stroke="#FF8FA3" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M35.5 36.5c-2.5-2.2-4.5-3.6-4.5-5.4a2.2 2.2 0 0 1 4.5-.6a2.2 2.2 0 0 1 4.5.6c0 1.8-2 3.2-4.5 5.4z" fill="#FF8FA3"/></svg></span>紬</a>
+  <a href="#tera" data-p="tera"><span class="i"><svg viewBox="0 0 48 48"><g stroke="#FFD166" stroke-width="2.4" fill="none"><circle cx="24" cy="24" r="13"/><path d="M11 24h26M24 11v26M14.8 14.8l18.4 18.4M14.8 33.2l18.4-18.4"/></g><circle cx="24" cy="24" r="3.6" fill="#FFD166"/><g fill="#FFD166"><circle cx="41" cy="24" r="2.3"/><circle cx="36" cy="36" r="2.3"/><circle cx="24" cy="41" r="2.3"/><circle cx="12" cy="36" r="2.3"/><circle cx="7" cy="24" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="24" cy="7" r="2.3"/><circle cx="36" cy="12" r="2.3"/></g></svg></span>お寺</a>
+</nav>
+
+<script>
+  function show(){
+    const id=(location.hash||'#home').slice(1);
+    const target=document.getElementById(id)?id:'home';
+    document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===target));
+    document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.p===target));
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);show();
+</script>
+<script>
+document.getElementById('sharebtn').addEventListener('click',function(e){e.preventDefault();
+ var d={title:'ほうこく',text:'ほうこく ― 幼稚園・保育園・マーヤのお家・紬・お寺',url:'https://houkoku-jp.github.io/'};
+ if(navigator.share){navigator.share(d).catch(function(){});}else{navigator.clipboard.writeText(d.url);this.textContent='URLをコピーしました';}});
+</script>
+</body>
+</html>
